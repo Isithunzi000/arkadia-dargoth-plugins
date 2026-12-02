@@ -6,8 +6,8 @@ import PluginApi, {
 const PLUGIN_NAME = "imperium_cal";
 const TAG = "imperium_cal";
 
-const PLUGIN_VERSION = "1.8.31";
-const PLUGIN_BUILD_DATE = "09-10-2026";
+const PLUGIN_VERSION = "1.8.32";
+const PLUGIN_BUILD_DATE = "02-12-2026";
 
 const REAL_MS_PER_GAME_MINUTE = 2000;
 const YEAR_LENGTH_DAYS = 400;
@@ -747,12 +747,17 @@ function computeGeheimnisnachtNight(
   return best ? { trwa: false, deltaMin: best.deltaMin, nightDoy: best.nightDoy } : null;
 }
 
-// Now (Mannslieb): moment fazowy = 03:00 IG doby nastepujacej po dobie z
-// tabeli NEW_MOONS; pierwsza bezksiezycowa noc = [zachod(d+1), wschod(d+2)].
-// Potwierdzone empirycznie 10.2026: zegar RL 18:47 = 03:00 IG doby 390
-// (tabela: Vorhexen 22 = doba 389). Kwadrans 03:00 to najslabszy punkt
-// specyfikacji - jedna obserwacja minutowa.
-const NEW_MOON_FLIP_HOUR = 3;
+// Now (Mannslieb): moment fazowy = 21:00 IG doby z tabeli NEW_MOONS
+// (poprzednio opisane jako 03:00 IG doby nastepujacej - ta sama chwila,
+// inny punkt odniesienia). Kalibracja z /czas_imperium 02-12-2026 (doba 94
+// IG): nowie 114/139/164 z ekranu zgadzaja sie z 21:00 IG doby z tabeli,
+// odchylenie RL <= 2 min. Parzystosc z pozostalymi silnikami (harness suite P).
+const NEW_MOON_FLIP_HOUR = 21;
+
+// Pelnia: etykieta RL = 21:00 IG doby pelni z tabeli FULL_MOONS. Gra podaje
+// dobe pelni jako dzien z pelnia (screen 02-12-2026: pelnie 102/126/176
+// zgadzaja sie z 21:00 IG wlasnej doby, odchylenie RL <= 2 min).
+const FULL_MOON_LABEL_HOUR = 21;
 
 function computeNewMoonNight(now: GameTime, nowReal: Date): NachtResult {
   const yearMin = YEAR_LENGTH_DAYS * GAME_MINUTES_PER_DAY;
@@ -796,7 +801,7 @@ function computeNewMoonFlip(
   let best: { deltaMin: number; doy: number } | null = null;
 
   for (const d of SORTED_NEW_MOON_DOY) {
-    const flipDoy = normalizeDayOfYear(d + 1);
+    const flipDoy = normalizeDayOfYear(d);
     const baseDelta = deltaGameMinutes(now, {
       dayOfYear: flipDoy,
       hour: NEW_MOON_FLIP_HOUR,
@@ -933,7 +938,7 @@ function buildReport(nowRaw: GameTime): string[] {
     fullLines.push(`    TRWA TERAZ (do ${formatRealDate(endReal)})`);
     fullSortKey = -1;
   } else {
-    const deltaMin = deltaGameMinutes(now, { dayOfYear: fullDoy, hour: 0, minute: 0 });
+    const deltaMin = deltaGameMinutes(now, { dayOfYear: fullDoy, hour: FULL_MOON_LABEL_HOUR, minute: 0 });
     const real = new Date(nowReal.getTime() + deltaMin * REAL_MS_PER_GAME_MINUTE);
     fullLines.push(`    Data RL: ${formatRealDate(real)}`);
     fullLines.push(`    Za:      ${formatRealDeltaFromGameMinutes(deltaMin)}`);
