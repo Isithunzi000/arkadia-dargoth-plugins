@@ -1,19 +1,23 @@
 # Pluginy do klienta Dargoth — Arkadia MUD
 
-Cztery pluginy do przeglądarowego klienta Dargoth dla gry Arkadia MUD.  
+Cztery pluginy do przeglądarowego klienta Dargoth dla gry Arkadia MUD.
 Instalujesz raz — aktualizacje przychodzą automatycznie, nic nie musisz robić.
-
----
 
 ## Jak zainstalować
 
-1. W kliencie Dargoth otwórz menu i kliknij **Skrypty**
-2. Wpisz URL pluginu który chcesz zainstalować i kliknij **Dodaj**
+1. W kliencie Dargoth otwórz menu i kliknij **Wtyczki**
+2. Przejdź na kartę **Katalog**, znajdź plugin i kliknij **Zainstaluj**
 3. Gotowe
 
 Możesz zainstalować jeden, kilka lub wszystkie — niezależnie od siebie.
 
----
+### Z adresu URL (alternatywnie)
+
+1. **Wtyczki** → **Dodaj plugin** → **Z adresu URL**
+2. Wpisz URL pluginu i zatwierdź
+3. Zrestartuj klienta
+
+Aktualizacje przychodzą automatycznie niezależnie od sposobu instalacji.
 
 ## Kalendarz Imperium
 
@@ -35,8 +39,6 @@ Jeśli event właśnie trwa — zobaczysz **TRWA TERAZ** z godziną zakończenia
 
 Pomoc: kliknij **Kalendarz Imperium** w menu klienta.
 
----
-
 ## Kalendarz Ishtar
 
 **URL:**
@@ -57,8 +59,6 @@ Jeśli event właśnie trwa — zobaczysz **TRWA TERAZ** z godziną zakończenia
 
 Pomoc: kliknij **Kalendarz Ishtar** w menu klienta.
 
----
-
 ## Truwer
 
 **URL:**
@@ -66,7 +66,7 @@ Pomoc: kliknij **Kalendarz Ishtar** w menu klienta.
 https://isithunzi000.github.io/arkadia-dargoth-plugins/truwer.js
 ```
 
-Wpisz `/truwer` żeby otworzyć okno pluginu (albo kliknij **Truwer** w menu Skrypty).
+Wpisz `/truwer` żeby otworzyć okno pluginu (albo kliknij **Truwer** w menu Wtyczki).
 
 Asystent odgrywania scen. Pozwala przygotować scenę jako listę kroków i odegrać ją krok po kroku. **Plugin nigdy nic nie wysyła sam** — każda wysyłka to Twój świadomy klik.
 
@@ -79,8 +79,6 @@ Co możesz zrobić:
 
 Pomoc: przycisk **Pomoc** wewnątrz okna pluginu.
 
----
-
 ## Treningi
 
 **URL:**
@@ -88,7 +86,7 @@ Pomoc: przycisk **Pomoc** wewnątrz okna pluginu.
 https://isithunzi000.github.io/arkadia-dargoth-plugins/treningi.js
 ```
 
-Wpisz `/treningi` żeby otworzyć okno pluginu (albo kliknij **Treningi** w menu Skrypty).
+Wpisz `/treningi` żeby otworzyć okno pluginu (albo kliknij **Treningi** w menu Wtyczki).
 
 Kalkulator kosztów treningu umiejętności. Wybierasz umiejętność, podajesz przedział poziomów od–do i cenę jednego treningu — plugin liczy łączny koszt w miedziakach, srebrnikach i złotych.
 
@@ -101,23 +99,11 @@ Co możesz zrobić:
 
 Pomoc: przycisk **Pomoc** wewnątrz okna pluginu.
 
----
-
 ## Uwagi
 
 - Kalendarze działają na bazie komendy `czas` — plugin wysyła ją automatycznie i parsuje odpowiedź serwera
 - Zapamiętana data odnawia się z każdej poprawnej odpowiedzi serwera na `czas` — także gdy odczyt wywołało coś innego (wtedy bez raportu i bez ukrywania linii)
 - Przelicznik czasu: 2 sekundy RL = 1 minuta IG
 - Jeśli serwer nie odpowie na `czas` w ciągu 3,5 s, plugin pokaże wyniki z zapisanej daty (jeśli ją ma), a dopiero gdy jej nie ma — komunikat o błędzie
-
----
-
-## Dla maintainera
-
-Źródła pluginów leżą w `src/<plugin>/` (`index.ts` + `plugin.json`) — są bajtowo identyczne z zawartością najnowszego zipa danego pluginu w `releases/` (pilnuje tego test `src-spojnosc` w repo arkadia-dargoth-testy).
-
-Nowa wersja pluginu: edytuj źródła w `src/<plugin>/`, potem `python3 scripts/make_release_zip.py src <plugin> X.Y.Z` → **jeden commit** ze zmianą w `src/` i nowym zipem w `releases/` → push. Workflow Pages sam buduje `dist/` i `index.json` — odpala się przy zmianie `releases/*.zip`, `scripts/build.js`, `src/**`, `tests/**`, `package.json`, `tsconfig*.json` lub `.github/workflows/build.yml`. Build jest deterministyczny: te same źródła = identyczny SHA-256 zipa.
-
----
 
 *Pluginy działają wyłącznie z klientem Dargoth (przeglądarkowym).*

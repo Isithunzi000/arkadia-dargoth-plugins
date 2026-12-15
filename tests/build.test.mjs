@@ -79,11 +79,15 @@ test('D5: podsumowanie builda liczy najnowsze zips per plugin, nie cala historie
   assert.ok(log.includes('Gotowe: 1/1 pluginow'), 'mylacy licznik builda: ' + log);
 });
 
-test('D6: README opisuje aktualne sciezki uruchamiajace workflow', () => {
-  const readme = fs.readFileSync(path.join(REPO, 'README.md'), 'utf8');
+// 2026-12-15: sekcja maintenera wyleciala z README na rozkaz wlasciciela —
+// straznik audytuje teraz zrodlo prawdy (workflow), a w README pilnuje
+// wylacznie nieobecnosc starego, blednego zdania.
+test('D6: workflow builduje na aktualnych sciezkach triggerujacych', () => {
+  const wf = fs.readFileSync(path.join(REPO, '.github/workflows/build.yml'), 'utf8');
   for (const trigger of ['releases/*.zip', 'scripts/build.js', 'src/**', 'tests/**']) {
-    assert.ok(readme.includes('`' + trigger + '`'), 'README nie wymienia triggera ' + trigger);
+    assert.ok(wf.includes('"' + trigger + '"'), 'workflow nie wymienia triggera ' + trigger);
   }
+  const readme = fs.readFileSync(path.join(REPO, 'README.md'), 'utf8');
   assert.ok(!readme.includes('odpala się wyłącznie przy zmianie `releases/*.zip`'));
 });
 
