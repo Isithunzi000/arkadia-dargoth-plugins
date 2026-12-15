@@ -106,4 +106,3 @@ Pomoc: przycisk **Pomoc** wewnątrz okna pluginu.
 - Przelicznik czasu: 2 sekundy RL = 1 minuta IG
 - Jeśli serwer nie odpowie na `czas` w ciągu 3,5 s, plugin pokaże wyniki z zapisanej daty (jeśli ją ma), a dopiero gdy jej nie ma — komunikat o błędzie
 
-*Pluginy działają wyłącznie z klientem Dargoth (przeglądarkowym).*
